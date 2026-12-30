@@ -2,6 +2,8 @@
 <p align="center"><strong>Full management of your personal PMG spam quarantine in classic Outlook for Windows.</strong></p>
 <p align="center">
   <a href="https://github.com/dzikypl/WISE-spam/releases/latest/download/Setup.exe"><img src="download.svg" width="300" alt="Download the latest WISE Spam Setup.exe for Windows"></a><br>
+  <a href="https://github.com/dzikypl/WISE-spam/releases/latest"><img src="https://img.shields.io/github/v/release/dzikypl/WISE-spam?style=flat-square&amp;label=Version&amp;color=0369a1" alt="Latest version"></a>
+  <img src="https://img.shields.io/github/downloads/dzikypl/WISE-spam/Setup.exe?displayAssetName=false&amp;style=flat-square&amp;label=Setup%20downloads&amp;color=14823b" alt="Setup downloads"><br>
   <sub>Latest Windows installer · 32-bit and 64-bit Outlook · .NET and VSTO included</sub>
 </p>
 <p align="center">Built for <a href="https://www.wise-group.com/">WISE Group</a> customers. Free for everyone, for personal and commercial use.<br><strong>No resale or rebranding.</strong> Please respect our code and the work behind it. The <a href="LICENSE">freeware license</a> prohibits unauthorized modification and reuse of protected code.<br><sub>Want to offer WISE Spam to your customers? <a href="#want-a-white-label-edition">See how</a>.</sub></p>
