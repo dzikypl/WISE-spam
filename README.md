@@ -1,6 +1,6 @@
 <h1 align="center">WISE Spam · Outlook add-on for Proxmox Mail Gateway</h1>
 <p align="center"><strong>Full management of your personal PMG spam quarantine in classic Outlook for Windows.</strong></p>
-<p align="center">Built for <a href="https://www.wise-group.com/">WISE Group</a> customers. Free for everyone, for personal and commercial use.<br><strong>No resale or rebranding.</strong> Please respect our code and the work behind it. The <a href="LICENSE">freeware license</a> prohibits unauthorized modification and reuse of protected code.</p>
+<p align="center">Built for <a href="https://www.wise-group.com/">WISE Group</a> customers. Free for everyone, for personal and commercial use.<br><strong>No resale or rebranding.</strong> Please respect our code and the work behind it. The <a href="LICENSE">freeware license</a> prohibits unauthorized modification and reuse of protected code.<br><sub>Want to offer WISE Spam to your customers? <a href="#want-a-white-label-edition">See how</a>.</sub></p>
 
 ## Sign in with a PMG link or LDAP
 
@@ -114,8 +114,11 @@ Compare the file hash with the corresponding reference in [release assets](https
 
 ## Want a white-label edition?
 
-> [!IMPORTANT]
-> **Offer WISE Spam under your own brand.** Hosting providers, MSPs and IT teams can [contact WISE Group at hello@wise-group.com](mailto:hello@wise-group.com?subject=WISE%20Spam%20white-label%20edition) to discuss branding and distribution rights. White-label editions require a separate agreement.
+**Offer WISE Spam to your customers under your own brand.** We can replace the WISE logo with yours and prepare a custom installer preconfigured for your organization. For example, we can set your Proxmox Mail Gateway address in advance so customers can sign in without entering the server address themselves.
+
+![White-label preview of the Outlook add-in window header with Custom Logo and two example mailboxes](custom-logo.png)
+
+[Contact WISE Group about a white-label installer](mailto:hello@wise-group.com?subject=WISE%20Spam%20white-label%20installer) to discuss your branding, configuration and distribution rights. White-label editions require a separate agreement.
 
 ## License and support
 
