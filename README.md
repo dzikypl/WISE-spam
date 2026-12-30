@@ -1,5 +1,9 @@
 <h1 align="center">WISE Spam · Outlook add-on for Proxmox Mail Gateway</h1>
 <p align="center"><strong>Full management of your personal PMG spam quarantine in classic Outlook for Windows.</strong></p>
+<p align="center">
+  <a href="https://github.com/dzikypl/WISE-spam/releases/latest/download/Setup.exe"><img src="download.svg" width="300" alt="Download the latest WISE Spam Setup.exe for Windows"></a><br>
+  <sub>Latest Windows installer · 32-bit and 64-bit Outlook · .NET and VSTO included</sub>
+</p>
 <p align="center">Built for <a href="https://www.wise-group.com/">WISE Group</a> customers. Free for everyone, for personal and commercial use.<br><strong>No resale or rebranding.</strong> Please respect our code and the work behind it. The <a href="LICENSE">freeware license</a> prohibits unauthorized modification and reuse of protected code.<br><sub>Want to offer WISE Spam to your customers? <a href="#want-a-white-label-edition">See how</a>.</sub></p>
 
 ## Sign in with a PMG link or LDAP
@@ -10,7 +14,6 @@ Use a **quarantine report link** or **LDAP authentication** with your username a
 > **Single sign-on (SSO) is in development.** If your organization needs SSO, [contact WISE Group about SSO](mailto:hello@wise-group.com?subject=WISE%20Spam%20SSO).
 
 <p align="center">
-  <a href="https://github.com/dzikypl/WISE-spam/releases/download/v1.0.10/WiseSpam-1.0.10-Setup.exe"><strong>Download Setup for Windows (EXE)</strong></a> ·
   <a href="#installation">Installation &amp; MSI options</a> ·
   <a href="CONNECT.md">Connection guide</a>
 </p>
@@ -66,7 +69,7 @@ Use **classic Outlook for Windows** and a PMG account with HTTPS access. [New Ou
 
 ### Recommended · All-in-one Setup
 
-1. Download [**WiseSpam-1.0.10-Setup.exe**](https://github.com/dzikypl/WISE-spam/releases/download/v1.0.10/WiseSpam-1.0.10-Setup.exe) and [verify it](#verify-the-installer). This single file includes both MSI packages, **.NET Framework 4.8** and the **Microsoft Visual Studio Tools for Office Runtime (VSTO)**.
+1. Download [**Setup.exe**](https://github.com/dzikypl/WISE-spam/releases/latest/download/Setup.exe) and [verify it](#verify-the-installer). This single file includes both MSI packages, **.NET Framework 4.8** and the **Microsoft Visual Studio Tools for Office Runtime (VSTO)**.
 2. Close Outlook, run Setup and choose **Install**. Setup checks the Office architecture, installs missing prerequisites and selects the matching add-in. You may need administrator approval for Microsoft components or a restart.
 3. Restart Outlook and select **WISE Spam → Quarantine → Settings → + Add quarantine**.
 
@@ -98,7 +101,7 @@ Choose **LDAP username and password** if enabled by your PMG administrator. Veri
 From the download folder, run the following in PowerShell. For MSI, substitute your downloaded filename.
 
 ```powershell
-$file = '.\WiseSpam-1.0.10-Setup.exe'
+$file = '.\Setup.exe'
 Get-FileHash $file -Algorithm SHA256
 $signature = Get-AuthenticodeSignature $file
 $signature | Format-List Status, StatusMessage
@@ -107,7 +110,7 @@ $signature.SignerCertificate | Format-List Subject, Thumbprint
 
 | File | SHA-256 reference | Publisher and certificate thumbprint |
 | --- | --- | --- |
-| Setup EXE | Setup-SHA256.txt | WISE Spam Setup TEST · `5D51F3DF19E11B9F7FD802E555C0D141C90EDB2C` |
+| Setup.exe (identical to WiseSpam-1.0.10-Setup.exe in v1.0.10) | Setup-SHA256.txt | WISE Spam Setup TEST · `5D51F3DF19E11B9F7FD802E555C0D141C90EDB2C` |
 | x86 or x64 MSI | SHA256SUMS.txt | WISE Spam TEST · `5A5C6F4B5FB24BB64D7877EC9EC8305B6BC452BD` |
 
 Compare the file hash with the corresponding reference in [release assets](https://github.com/dzikypl/WISE-spam/releases/tag/v1.0.10). A self-signed certificate can produce an untrusted-root warning. Stop if the signature is missing, the hash or thumbprint differs, or another validation error appears. Confirm fingerprints independently with WISE Group before trusting any publisher.
