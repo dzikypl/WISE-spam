@@ -1,18 +1,31 @@
-<h1 align="center">WISE Spam for Outlook</h1>
-<p align="center"><strong>Manage your Proxmox Mail Gateway quarantine in classic Outlook for Windows.</strong></p>
-<p align="center">Built for <a href="https://www.wise-group.com/">WISE Group</a> customers. Free for everyone, including businesses.<br>Use your own PMG server. No WISE subscription required.</p>
+<h1 align="center">WISE Spam · Outlook add-on for Proxmox Mail Gateway</h1>
+<p align="center"><strong>Full management of your personal PMG spam quarantine in classic Outlook for Windows.</strong></p>
+<p align="center">Built for <a href="https://www.wise-group.com/">WISE Group</a> customers. Free for everyone, for personal and commercial use.<br><strong>No resale or rebranding.</strong> Please respect our code and the work behind it. The <a href="LICENSE">freeware license</a> prohibits unauthorized modification and reuse of protected code.</p>
 
-<p align="center">
-  <a href="https://github.com/dzikypl/WISE-spam/releases/latest"><strong>Download for Windows</strong></a> ·
-  <a href="#installation">Installation</a> ·
-  <a href="CONNECT.md">Connect with a PMG link</a> ·
-  <a href="LICENSE">Freeware license</a>
-</p>
+## Sign in with a PMG link or LDAP
 
-## Want a white-label edition?
+Use a **quarantine report link** or **LDAP authentication** with your username and password, depending on your gateway configuration. You can connect to your own PMG without a WISE account.
 
 > [!IMPORTANT]
-> **Offer WISE Spam under your own brand.** Hosting providers, MSPs and IT teams can [contact WISE Group at hello@wise-group.com](mailto:hello@wise-group.com?subject=WISE%20Spam%20white-label%20edition) to discuss branding and distribution rights. White-label editions require a separate agreement.
+> **Single sign-on (SSO) is in development.** If your organization needs SSO, [contact WISE Group about SSO](mailto:hello@wise-group.com?subject=WISE%20Spam%20SSO).
+
+<p align="center">
+  <a href="https://github.com/dzikypl/WISE-spam/releases/download/v1.0.10/WiseSpam-1.0.10-Setup.exe"><strong>Download Setup for Windows (EXE)</strong></a> ·
+  <a href="#installation">Installation &amp; MSI options</a> ·
+  <a href="CONNECT.md">Connection guide</a>
+</p>
+
+## Inside Outlook
+
+The WISE Spam group sits on the Outlook ribbon. Open **Quarantine**, **Block** or **Trust** without leaving your inbox. These Outlook screenshots show the Polish interface.
+
+![Classic Outlook ribbon with WISE Spam next to the standard Outlook controls](outlook-ribbon.png)
+
+Right-click a message and open **WISE Spam** to block or trust the sender or the entire domain. These commands remain available in compact mode.
+
+![Outlook context menu with the expanded WISE Spam submenu](outlook-menu.png)
+
+## Manage your Proxmox Mail Gateway quarantine
 
 ![WISE Spam showing two mailbox tabs, quarantine search and delivery controls](main-en.png)
 
@@ -23,9 +36,11 @@
 - **Block or trust a sender.** Right-click a message in Outlook or use the WISE Spam ribbon. Choose an address or an entire domain and review conflicts before saving.
 - **Choose when to refresh.** Set an automatic refresh interval, switch to a compact ribbon or change the interface language in Settings.
 
-| Choose addresses and target accounts | Manage connections and preferences |
-| --- | --- |
-| [![Block a sender across selected PMG accounts](confirm-en.png)](confirm-en.png) | [![Settings for language, connections and refresh interval](settings-en.png)](settings-en.png) |
+### Mark a message as spam
+
+Select a message in Outlook, choose **Block**, then select **Email addresses** or **Domains**. Check the target accounts and leave **Move the message to Junk Email** selected if you want to move the original message. Click **Confirm** to save the rule.
+
+![Block a sender and move the message to Junk Email in the Outlook add-in](confirm-en.png)
 
 **Check the selected accounts before confirming.** By default, all configured quarantines are selected for rule changes. In quarantine, a successful **Block** also deletes the original message and **Trust** delivers it. The message action runs only once, in the source quarantine.
 
@@ -47,15 +62,20 @@ To report a security concern privately, email [support@wise-group.com](mailto:su
 
 ## Installation
 
-You need **classic Outlook for Windows**, .NET Framework 4.8 or later in the 4.x family, the [VSTO Runtime](https://learn.microsoft.com/en-us/visualstudio/vsto/visual-studio-tools-for-office-runtime) and access to a PMG quarantine over HTTPS. [New Outlook does not support VSTO add-ins](https://learn.microsoft.com/en-us/office/dev/add-ins/outlook/one-outlook).
+Use **classic Outlook for Windows** and a PMG account with HTTPS access. [New Outlook does not support VSTO add-ins](https://learn.microsoft.com/en-us/office/dev/add-ins/outlook/one-outlook).
+
+### Recommended · All-in-one Setup
+
+1. Download [**WiseSpam-1.0.10-Setup.exe**](https://github.com/dzikypl/WISE-spam/releases/download/v1.0.10/WiseSpam-1.0.10-Setup.exe) and [verify it](#verify-the-installer). This single file includes both MSI packages, **.NET Framework 4.8** and the **Microsoft Visual Studio Tools for Office Runtime (VSTO)**.
+2. Close Outlook, run Setup and choose **Install**. Setup checks the Office architecture, installs missing prerequisites and selects the matching add-in. You may need administrator approval for Microsoft components or a restart.
+3. Restart Outlook and select **WISE Spam → Quarantine → Settings → + Add quarantine**.
+
+### Standalone MSI · For managed deployments
+
+If both prerequisites are already installed, you can use one of the smaller [MSI packages](https://github.com/dzikypl/WISE-spam/releases/tag/v1.0.10). Check **File → Office Account → About Outlook** (Outlook 2010 · **File → Help**). Choose **x86** for 32-bit Outlook or **x64** for 64-bit Outlook, regardless of Windows bitness. Verify the file and close Outlook before installing. Choose either Setup or one MSI.
 
 > [!WARNING]
-> **Self-signed publisher.** WISE Group manages trust inside its own domain. Outside that domain, Windows or Office may report an unknown or untrusted publisher. Version 1.0.10 is signed by **WISE Spam TEST**. Verify the files below before allowing this specific installer or publisher. If policy blocks it, ask your IT administrator. Keep Windows and Office security checks enabled.
-
-1. In Outlook, open **File → Office Account → About Outlook**. Choose the installer that matches **Outlook's** bitness, even if Windows is 64-bit.
-2. Open [GitHub Releases](https://github.com/dzikypl/WISE-spam/releases/latest). Under **Assets**, download the **x64.msi** for 64-bit Outlook or **x86.msi** for 32-bit Outlook, plus **SHA256SUMS.txt**.
-3. [Verify the installer](#verify-the-installer), close Outlook and run the MSI for your Windows account.
-4. Restart Outlook and select **WISE Spam → Quarantine → Settings → + Add quarantine**.
+> **Self-signed certificates.** WISE manages trust within its own domain. Outside it, Windows or Office may warn about an untrusted publisher. Setup has a separate test certificate and may require approval even on managed devices. Only allow the specific verified file if permitted by your IT policy. Do not disable Windows or Office security checks.
 
 ## Connect with a PMG link
 
@@ -67,21 +87,35 @@ Select your Outlook mailbox, enter your PMG email address and choose **PMG repor
 
 ![Add quarantine dialog with Request link, Get link from selected report and Access link](login-en.png)
 
+## Connect with LDAP
+
+Choose **LDAP username and password** if enabled by your PMG administrator. Verify the server address, enter your credentials and click **Connect and save**.
+
+![Outlook add-in settings for PMG accounts, language and automatic refresh](settings-en.png)
+
 ## Verify the installer
 
-In PowerShell, open the download folder and run these commands. Replace `x64` with `x86` for 32-bit Outlook.
+From the download folder, run the following in PowerShell. For MSI, substitute your downloaded filename.
 
 ```powershell
-$file = '.\WiseSpam-1.0.10-x64.msi'
+$file = '.\WiseSpam-1.0.10-Setup.exe'
 Get-FileHash $file -Algorithm SHA256
 $signature = Get-AuthenticodeSignature $file
 $signature | Format-List Status, StatusMessage
 $signature.SignerCertificate | Format-List Subject, Thumbprint
 ```
 
-Compare the file hash with **SHA256SUMS.txt**. The signing certificate thumbprint for **1.0.10** is `5A5C6F4B5FB24BB64D7877EC9EC8305B6BC452BD`. A self-signed certificate can produce an untrusted-root warning. Stop if the signature is missing, the hash or thumbprint differs, or another validation error appears.
+| File | SHA-256 reference | Publisher and certificate thumbprint |
+| --- | --- | --- |
+| Setup EXE | Setup-SHA256.txt | WISE Spam Setup TEST · `5D51F3DF19E11B9F7FD802E555C0D141C90EDB2C` |
+| x86 or x64 MSI | SHA256SUMS.txt | WISE Spam TEST · `5A5C6F4B5FB24BB64D7877EC9EC8305B6BC452BD` |
 
-The optional `.cer` asset contains the public certificate. A checksum from the same download location alone cannot establish publisher identity. Confirm the fingerprint independently with [WISE Group](https://www.wise-group.com/) before trusting the publisher.
+Compare the file hash with the corresponding reference in [release assets](https://github.com/dzikypl/WISE-spam/releases/tag/v1.0.10). A self-signed certificate can produce an untrusted-root warning. Stop if the signature is missing, the hash or thumbprint differs, or another validation error appears. Confirm fingerprints independently with WISE Group before trusting any publisher.
+
+## Want a white-label edition?
+
+> [!IMPORTANT]
+> **Offer WISE Spam under your own brand.** Hosting providers, MSPs and IT teams can [contact WISE Group at hello@wise-group.com](mailto:hello@wise-group.com?subject=WISE%20Spam%20white-label%20edition) to discuss branding and distribution rights. White-label editions require a separate agreement.
 
 ## License and support
 
@@ -92,3 +126,10 @@ The optional `.cer` asset contains the public certificate. A checksum from the s
 If WISE Spam helps you, you can support development on Ko-fi.
 
 <a href="https://ko-fi.com/dziky"><img height="36" src="https://storage.ko-fi.com/cdn/kofi6.png?v=6" alt="Buy me a coffee on Ko-fi"></a>
+
+<details>
+<summary>Product name and search terms</summary>
+
+If you searched for “outlook add-on for proxmox mail gasteway”, the correct product name is **Proxmox Mail Gateway (PMG)**. WISE Spam is a third-party Microsoft Outlook add-in for managing your personal spam quarantine.
+
+</details>
