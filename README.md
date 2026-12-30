@@ -114,11 +114,12 @@ Compare the file hash with the corresponding reference in [release assets](https
 
 ## Want a white-label edition?
 
-**Offer WISE Spam to your customers under your own brand.** We can replace the WISE logo with yours and prepare a custom installer preconfigured for your organization. For example, we can set your Proxmox Mail Gateway address in advance so customers can sign in without entering the server address themselves.
-
-![White-label preview of the Outlook add-in window header with Custom Logo and two example mailboxes](custom-logo.png)
-
-[Contact WISE Group about a white-label installer](mailto:hello@wise-group.com?subject=WISE%20Spam%20white-label%20installer) to discuss your branding, configuration and distribution rights. White-label editions require a separate agreement.
+> [!IMPORTANT]
+> **Offer WISE Spam to your customers under your own brand.** We can replace the WISE logo with yours and prepare a custom installer preconfigured for your organization. For example, we can set your Proxmox Mail Gateway address in advance so customers can sign in without entering the server address themselves.
+>
+> ![White-label preview of the Outlook add-in window header with Custom Logo and two example mailboxes](custom-logo.png)
+>
+> [Contact WISE Group about a white-label installer](mailto:hello@wise-group.com?subject=WISE%20Spam%20white-label%20installer) to discuss your branding, configuration and distribution rights. White-label editions require a separate agreement.
 
 ## License and support
 
