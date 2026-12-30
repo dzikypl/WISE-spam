@@ -29,6 +29,22 @@
 
 **Check the selected accounts before confirming.** By default, all configured quarantines are selected for rule changes. In quarantine, a successful **Block** also deletes the original message and **Trust** delivers it. The message action runs only once, in the source quarantine.
 
+## Security & privacy
+
+**WISE Spam connects directly to the Proxmox Mail Gateway you configure.** There is no WISE intermediary, analytics service or license server in the connection. When you use your own PMG, the add-in sends no quarantine data or credentials to WISE Group.
+
+```text
+Classic Outlook  ⇄  WISE Spam on your PC  ⇄  HTTPS  ⇄  Your PMG server
+```
+
+- **Server choice.** New connections start with `https://mta.wise-group.com`, the gateway for WISE customers. If you use another provider, enter its verified HTTPS address before requesting a link or signing in. The add-in does not automatically follow HTTP redirects.
+- **Data in transit.** Sign-in details, link requests, quarantine queries and actions go to the selected PMG. If you apply a rule to multiple accounts, each selected gateway receives the relevant address or domain.
+- **On your PC.** Windows Credential Manager stores saved access credentials. Connection settings and recent message IDs for notifications are stored under `%LOCALAPPDATA%\WISE\Spam`.
+- **Link detection.** While waiting for a requested link, the add-in checks new arrivals in the selected Inbox for up to three minutes. It does not scan your mailbox history. You can also select a report or paste a link yourself.
+- **External links.** Clicking the WISE logo or website link opens the WISE Group site in your browser. This is optional and separate from quarantine access.
+
+To report a security concern privately, email [support@wise-group.com](mailto:support@wise-group.com?subject=WISE%20Spam%20security). Omit passwords, access links and message contents.
+
 ## Installation
 
 You need **classic Outlook for Windows**, .NET Framework 4.8 or later in the 4.x family, the [VSTO Runtime](https://learn.microsoft.com/en-us/visualstudio/vsto/visual-studio-tools-for-office-runtime) and access to a PMG quarantine over HTTPS. [New Outlook does not support VSTO add-ins](https://learn.microsoft.com/en-us/office/dev/add-ins/outlook/one-outlook).
