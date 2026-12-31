@@ -25,7 +25,7 @@ Use a **quarantine report link** or **LDAP authentication** with your username a
 
 The **WISE Spam** group on the Outlook ribbon lets you open **Quarantine**, **Block** or **Trust** without leaving your inbox. Compact view hides **Block** and **Trust**. The ribbon and context menu below show Outlook in Polish.
 
-![Classic Outlook ribbon with WISE Spam next to the standard Outlook controls](outlook-ribbon.png)
+![Classic Outlook ribbon showing Quarantine, Block, Trust, Abuse and Unsubscribe in the WISE Spam group](outlook-ribbon.png)
 
 Right-click a message and open **WISE Spam** to block or trust the sender or the entire domain. These commands remain available in compact mode.
 
