@@ -17,18 +17,42 @@ Use a **quarantine report link** or **LDAP authentication** with your username a
 
 <p align="center">
   <a href="#installation">Installation &amp; MSI options</a> ·
-  <a href="CONNECT.md">Connection guide</a>
+  <a href="CONNECT.md">Connection guide</a> ·
+  <a href="#abuse-and-unsubscribe">New in 1.0.11 · Abuse &amp; Unsubscribe</a>
 </p>
 
 ## Inside Outlook
 
-The WISE Spam group sits on the Outlook ribbon. Open **Quarantine**, **Block** or **Trust** without leaving your inbox. These Outlook screenshots show the Polish interface.
+The **WISE Spam** group on the Outlook ribbon lets you open **Quarantine**, **Block** or **Trust** without leaving your inbox. Compact view hides **Block** and **Trust**. The ribbon and context menu below show Outlook in Polish.
 
 ![Classic Outlook ribbon with WISE Spam next to the standard Outlook controls](outlook-ribbon.png)
 
 Right-click a message and open **WISE Spam** to block or trust the sender or the entire domain. These commands remain available in compact mode.
 
 ![Outlook context menu with the expanded WISE Spam submenu](outlook-menu.png)
+
+## Abuse and Unsubscribe
+
+Select one received email in classic Outlook or open it in a separate window. **Abuse** and **Unsubscribe** appear independently when the message headers provide the corresponding contact or link. Both work in **compact and expanded view**, even before you connect to PMG.
+
+### Abuse · Report spam to the provider
+
+Choose **Abuse** to report a message without blocking the sender or moving the email. Check the reporting address, select one recipient if several are listed, then choose **Open draft**.
+
+![Abuse dialog showing the reporting address, attachment warning and Open draft button](abuse-en.png)
+
+Outlook opens an editable report in English with the original email and `headers.txt` attached. **Verify the recipient independently before you send.** The address comes from the message and can be forged. Check that you can share the entire email, including its attachments.
+
+### Unsubscribe · Leave a mailing list
+
+Choose **Unsubscribe** on a newsletter you recognize. If its `List-Unsubscribe` header offers both methods, choose how to leave the list.
+
+![Unsubscribe dialog with a choice between an email request and the mailing list website](unsubscribe-en.png)
+
+- **Open draft** prepares an editable email without attachments. Check the sending account and send it from Outlook.
+- **Open in browser** opens the displayed web address. Check the domain and full link before continuing. The site may ask you to confirm.
+
+Selecting a message never sends a report or opens a link. For suspicious mail, avoid unsubscribing. Following a link or sending a request can confirm that your address is active.
 
 ## Manage your Proxmox Mail Gateway quarantine
 
@@ -43,15 +67,17 @@ Right-click a message and open **WISE Spam** to block or trust the sender or the
 
 ### Mark a message as spam
 
-Select a message in Outlook, choose **Block**, then select **Email addresses** or **Domains**. Check the target accounts and leave **Move the message to Junk Email** selected if you want to move the original message. Click **Confirm** to save the rule.
+Select a message in Outlook, choose **Block**, then select **Email addresses** or **Domains**. Check the target accounts and leave **Move the message to Junk Email** selected if you want to move the original message. If a reporting address is available, you can also select **Draft a spam report to the provider in Outlook**. This option is off by default. Click **Confirm** to save the rule.
 
-![Block a sender and move the message to Junk Email in the Outlook add-in](confirm-en.png)
+![Block dialog with the optional spam report, reporting address and Move to Junk Email checkbox](confirm-en.png)
+
+WISE Spam excludes reporting addresses from **Block** and **Trust** suggestions. It recognizes `X-Report-Abuse`, `X-Report-Spam`, `X-Abuse-Contact`, `X-Complaints-To` and `Complaints-To`. Closing the draft leaves saved rules in place.
 
 **Check the selected accounts before confirming.** By default, all configured quarantines are selected for rule changes. In quarantine, a successful **Block** also deletes the original message and **Trust** delivers it. The message action runs only once, in the source quarantine.
 
 ## Security & privacy
 
-**WISE Spam connects directly to the Proxmox Mail Gateway you configure.** There is no WISE intermediary, analytics service or license server in the connection. When you use your own PMG, the add-in sends no quarantine data or credentials to WISE Group.
+**WISE Spam connects directly to the Proxmox Mail Gateway you configure.** There is no WISE intermediary, analytics service or license server in the connection. When you use your own PMG, WISE Group does not receive your sign-in details or quarantine traffic.
 
 ```text
 Classic Outlook  ⇄  WISE Spam on your PC  ⇄  HTTPS  ⇄  Your PMG server
@@ -61,13 +87,14 @@ Classic Outlook  ⇄  WISE Spam on your PC  ⇄  HTTPS  ⇄  Your PMG server
 - **Data in transit.** Sign-in details, link requests, quarantine queries and actions go to the selected PMG. If you apply a rule to multiple accounts, each selected gateway receives the relevant address or domain.
 - **On your PC.** Windows Credential Manager stores saved access credentials. Connection settings and recent message IDs for notifications are stored under `%LOCALAPPDATA%\WISE\Spam`.
 - **Link detection.** While waiting for a requested link, the add-in checks new arrivals in the selected Inbox for up to three minutes. It does not scan your mailbox history. You can also select a report or paste a link yourself.
+- **Reports and unsubscribe requests.** WISE Spam checks the selected email’s headers locally. When you request a report from quarantine, it retrieves the original email from your PMG. Sending a draft shares its contents with the recipient you choose. Opening an unsubscribe link connects your browser to the listed website.
 - **External links.** Clicking the WISE logo or website link opens the WISE Group site in your browser. This is optional and separate from quarantine access.
 
 To report a security concern privately, email [support@wise-group.com](mailto:support@wise-group.com?subject=WISE%20Spam%20security). Omit passwords, access links and message contents.
 
 ## Installation
 
-Use **classic Outlook for Windows** and a PMG account with HTTPS access. [New Outlook does not support VSTO add-ins](https://learn.microsoft.com/en-us/office/dev/add-ins/outlook/one-outlook).
+Use **classic Outlook for Windows**. Quarantine management requires a PMG account with HTTPS access. [New Outlook does not support VSTO add-ins](https://learn.microsoft.com/en-us/office/dev/add-ins/outlook/one-outlook).
 
 ### Recommended · All-in-one Setup
 
@@ -77,7 +104,7 @@ Use **classic Outlook for Windows** and a PMG account with HTTPS access. [New Ou
 
 ### Standalone MSI · For managed deployments
 
-If both prerequisites are already installed, you can use one of the smaller [MSI packages](https://github.com/dzikypl/WISE-spam/releases/tag/v1.0.10). Check **File → Office Account → About Outlook** (Outlook 2010 · **File → Help**). Choose **x86** for 32-bit Outlook or **x64** for 64-bit Outlook, regardless of Windows bitness. Verify the file and close Outlook before installing. Choose either Setup or one MSI.
+If both prerequisites are already installed, you can use one of the smaller [MSI packages](https://github.com/dzikypl/WISE-spam/releases/tag/v1.0.11). Check **File → Office Account → About Outlook** (Outlook 2010 · **File → Help**). Choose **x86** for 32-bit Outlook or **x64** for 64-bit Outlook, regardless of Windows bitness. Verify the file and close Outlook before installing. Choose either Setup or one MSI.
 
 > [!WARNING]
 > **Self-signed certificates.** WISE manages trust within its own domain. Outside it, Windows or Office may warn about an untrusted publisher. Setup has a separate test certificate and may require approval even on managed devices. Only allow the specific verified file if permitted by your IT policy. Do not disable Windows or Office security checks.
@@ -112,10 +139,10 @@ $signature.SignerCertificate | Format-List Subject, Thumbprint
 
 | File | SHA-256 reference | Publisher and certificate thumbprint |
 | --- | --- | --- |
-| Setup.exe (identical to WiseSpam-1.0.10-Setup.exe in v1.0.10) | Setup-SHA256.txt | WISE Spam Setup TEST · `5D51F3DF19E11B9F7FD802E555C0D141C90EDB2C` |
-| x86 or x64 MSI | SHA256SUMS.txt | WISE Spam TEST · `5A5C6F4B5FB24BB64D7877EC9EC8305B6BC452BD` |
+| Setup.exe | [Setup-SHA256.txt](https://github.com/dzikypl/WISE-spam/releases/download/v1.0.11/Setup-SHA256.txt) | WISE Spam Setup TEST · `713CF5ABC74860276F5ACB946062E71391092025` |
+| x86 or x64 MSI | [SHA256SUMS.txt](https://github.com/dzikypl/WISE-spam/releases/download/v1.0.11/SHA256SUMS.txt) | WISE Spam TEST · `E4BDBE0CFC56577975F4D989B2B3D3B805910CB4` |
 
-Compare the file hash with the corresponding reference in [release assets](https://github.com/dzikypl/WISE-spam/releases/tag/v1.0.10). A self-signed certificate can produce an untrusted-root warning. Stop if the signature is missing, the hash or thumbprint differs, or another validation error appears. Confirm fingerprints independently with WISE Group before trusting any publisher.
+Compare the file hash with the corresponding reference in [release assets](https://github.com/dzikypl/WISE-spam/releases/tag/v1.0.11). A self-signed certificate can produce an untrusted-root warning. Stop if the signature is missing, the hash or thumbprint differs, or another validation error appears. Confirm fingerprints independently with WISE Group before trusting any publisher.
 
 ## Want a white-label edition?
 
